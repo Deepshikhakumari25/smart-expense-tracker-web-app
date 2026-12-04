@@ -23,33 +23,37 @@ A full-stack FinTech personal and SMB expense management application built with 
 
 ## Screenshots
 
-### Dashboard Overview
+### Dashboard
 
-<p align="center"><img src="screenshots/03_dashboard_overview.png" width="850" alt="Dashboard overview with income, expense, cashflow and category charts"></p>
+<p align="center"><img src="screenshots/final/dashboard.png" width="900" alt="Full desktop dashboard with income and expense summaries, cashflow trend, category chart, recent transactions, and budget utilization"></p>
 
-### Transaction Management
+### Transactions
 
-<p align="center"><img src="screenshots/05_transaction_management.png" width="850" alt="Transaction management page"></p>
+<p align="center"><img src="screenshots/final/transactions.png" width="900" alt="Desktop transaction management page with add-transaction form and transaction list"></p>
 
-### Budget Management
+### Categories
 
-<p align="center"><img src="screenshots/08_budget_management.png" width="850" alt="Budget management page"></p>
+<p align="center"><img src="screenshots/final/categories.png" width="900" alt="Desktop category management page"></p>
 
-### Expense Analytics and Reports
+### Budgets
 
-<p align="center"><img src="screenshots/10_cashflow_analytics.png" width="850" alt="Cashflow and category expense analytics"></p>
+<p align="center"><img src="screenshots/final/budgets.png" width="900" alt="Desktop budget creation and budget list"></p>
+
+### Reports and Analytics
+
+<p align="center"><img src="screenshots/final/reports.png" width="900" alt="Desktop reports page with income versus expense, category distribution, and budget utilization charts"></p>
 
 ### CSV Import
 
-<p align="center"><img src="screenshots/14_csv_import.png" width="850" alt="CSV import page"></p>
+<p align="center"><img src="screenshots/final/csv-import.png" width="900" alt="Desktop CSV import form with file selection and field mapping"></p>
 
 ### Recurring Expenses
 
-<p align="center"><img src="screenshots/13_recurring_expenses.png" width="850" alt="Recurring expense rules page"></p>
+<p align="center"><img src="screenshots/final/recurring-expenses.png" width="900" alt="Desktop recurring expense rule form and existing recurring rules"></p>
 
-### Mobile Responsive View
+### Mobile Dashboard
 
-<p align="center"><img src="screenshots/19_mobile_responsive.png" width="320" alt="Full-height mobile responsive dashboard"></p>
+<p align="center"><img src="screenshots/final/mobile-dashboard.png" width="390" alt="Full-height responsive mobile dashboard captured at a 390-pixel viewport width"></p>
 
 See [screenshots/README.md](screenshots/README.md) for all 20 screenshots.
 
