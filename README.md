@@ -23,17 +23,33 @@ A full-stack FinTech personal and SMB expense management application built with 
 
 ## Screenshots
 
-### Desktop
-| Dashboard | Transactions |
-|---|---|
-| ![Dashboard](screenshots/03_dashboard_overview.png) | ![Transactions](screenshots/05_transaction_management.png) |
+### Dashboard Overview
 
-| CSV Import | Receipt OCR |
-|---|---|
-| ![CSV Import](screenshots/15_csv_import_results.png) | ![Receipt OCR](screenshots/16_receipt_ocr.png) |
+<p align="center"><img src="screenshots/03_dashboard_overview.png" width="850" alt="Dashboard overview with income, expense, cashflow and category charts"></p>
 
-### Mobile
-![Mobile dashboard](screenshots/19_mobile_responsive.png)
+### Transaction Management
+
+<p align="center"><img src="screenshots/05_transaction_management.png" width="850" alt="Transaction management page"></p>
+
+### Budget Management
+
+<p align="center"><img src="screenshots/08_budget_management.png" width="850" alt="Budget management page"></p>
+
+### Expense Analytics and Reports
+
+<p align="center"><img src="screenshots/10_cashflow_analytics.png" width="850" alt="Cashflow and category expense analytics"></p>
+
+### CSV Import
+
+<p align="center"><img src="screenshots/14_csv_import.png" width="850" alt="CSV import page"></p>
+
+### Recurring Expenses
+
+<p align="center"><img src="screenshots/13_recurring_expenses.png" width="850" alt="Recurring expense rules page"></p>
+
+### Mobile Responsive View
+
+<p align="center"><img src="screenshots/19_mobile_responsive.png" width="320" alt="Full-height mobile responsive dashboard"></p>
 
 See [screenshots/README.md](screenshots/README.md) for all 20 screenshots.
 
