@@ -1,0 +1,9 @@
+{
+  "name": "Smart Expense Tracker",
+  "short_name": "Expense",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#111827",
+  "background_color": "#f8fafc",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

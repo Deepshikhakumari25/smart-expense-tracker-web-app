@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CategoryType {
+  INCOME
+  EXPENSE
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum TransactionSource {
+  MANUAL
+  CSV
+  RECEIPT
+  RECURRING
+}
+
+enum BudgetPeriod {
+  WEEKLY
+  MONTHLY
+}
+
+enum RecurringFrequency {
+  DAILY
+  WEEKLY
+  MONTHLY
+  YEARLY
+}
+
+enum NotificationType {
+  BUDGET_80
+  BUDGET_100
+  SYSTEM
+  IMPORT
+}
+
+model User {
+  id               String          @id @default(cuid())
+  name             String
+  email            String          @unique
+  password         String
+  preferredCurrency String         @default("INR")
+  timezone         String          @default("Asia/Kolkata")
+  createdAt        DateTime        @default(now())
+  categories       Category[]
+  transactions     Transaction[]
+  budgets          Budget[]
+  recurringRules   RecurringRule[]
+  notifications    Notification[]
+  importBatches    ImportBatch[]
+}
+
+model Category {
+  id           String        @id @default(cuid())
+  name         String
+  type         CategoryType
+  icon         String        @default("tag")
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  budgets      Budget[]
+  recurringRules RecurringRule[]
+  createdAt    DateTime      @default(now())
+
+  @@unique([userId, name, type])
+  @@index([userId, type])
+}
+
+model Transaction {
+  id             String              @id @default(cuid())
+  userId         String
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount         Decimal             @db.Decimal(18, 2)
+  currency       String
+  amountBase     Decimal             @db.Decimal(18, 2)
+  baseCurrency   String
+  transactionType TransactionType
+  description    String
+  categoryId     String?
+  category       Category?           @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  date           DateTime
+  source         TransactionSource   @default(MANUAL)
+  recurringId    String?
+  recurringRule  RecurringRule?      @relation(fields: [recurringId], references: [id], onDelete: SetNull)
+  importBatchId  String?
+  importBatch    ImportBatch?        @relation(fields: [importBatchId], references: [id], onDelete: SetNull)
+  importHash     String?
+  createdAt      DateTime            @default(now())
+
+  @@unique([userId, importHash])
+  @@index([userId, date])
+  @@index([userId, transactionType])
+  @@index([userId, categoryId])
+}
+
+model Budget {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId String?
+  category  Category?    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  period    BudgetPeriod
+  amount    Decimal      @db.Decimal(18, 2)
+  currency  String
+  startOn   DateTime
+
+  @@index([userId, startOn])
+  @@index([userId, categoryId])
+}
+
+model RecurringRule {
+  id          String             @id @default(cuid())
+  userId      String
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount      Decimal            @db.Decimal(18, 2)
+  currency    String
+  categoryId  String?
+  category    Category?          @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  description String
+  frequency   RecurringFrequency
+  nextRun     DateTime
+  active      Boolean            @default(true)
+  transactions Transaction[]
+
+  @@index([userId, active, nextRun])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      NotificationType
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  @@unique([userId, type, title, message])
+  @@index([userId, read, createdAt])
+}
+
+model ExchangeRate {
+  id          String   @id @default(cuid())
+  base        String
+  quote       String
+  rate        Decimal  @db.Decimal(18, 8)
+  date        DateTime
+  provider    String
+  createdAt   DateTime @default(now())
+
+  @@unique([base, quote, date])
+  @@index([base, quote, date])
+}
+
+model ImportBatch {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fileName     String
+  status       String
+  totalRows    Int           @default(0)
+  importedRows Int           @default(0)
+  failedRows   Int           @default(0)
+  duplicateRows Int          @default(0)
+  createdAt    DateTime      @default(now())
+  transactions Transaction[]
+
+  @@index([userId, createdAt])
+}
